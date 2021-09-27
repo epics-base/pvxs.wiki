@@ -43,4 +43,5 @@ multicast ff00::/8 dev wlan0 table local proto kernel metric 256 pref medium
 
 Based on investigation of `sendto()` call chain with systemtap, looks like a blackhole route is selected?
 (call to `ip6_pkt_discard_out()` instead of `ip6_output()`)
-Maybe unable to select a source address?
+
+Maybe unable to select a source address?  Send with `IPV6_PKTINFO`?
