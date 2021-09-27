@@ -4,6 +4,13 @@
 In Linux source this is referred to as "node-local".  Both refer to scope `1`.
 cf. `IPV6_ADDR_SCOPE_NODELOCAL` in kernel source.
 
+# Gotchas...
+
+## Magic link-local address
+
+With Linux, the automatic link-local address (`fe80::...`) doesn't appear until the link becomes `RUNNING` for the first time.
+eg. for a TAP interface, after something `open()`s it.
+
 # mcast on loopback
 
 Trying to send to `ff01::1:ff00:1` or `ff02::1:ff00:1` via the loopback interface.
