@@ -6,6 +6,27 @@ cf. `IPV6_ADDR_SCOPE_NODELOCAL` in kernel source.
 
 # Gotchas...
 
+## `bind()` limitations
+
+On Linux it is possible to `bind()` to a multicast address to create a socket which receives only multicasts.
+This socket can also be used to `sendto()` replies.
+
+On OSX, `bind()` to multicast works, but `sendto()` does not.
+
+On Windows, `bind()` to multicast is not supported.
+
+## Destination address/interface
+
+So there is no portable way for a socket to receive only multicasts via a specific interface
+without binding to `0.0.0.0` and/or `::1` and also receiving unicasts and broadcasts via any interface.
+
+These can be distinguish with access to the packet destination address and destination network interface,
+which is available through `recvmsg()` from the [RFC2292](https://datatracker.ietf.org/doc/html/rfc2292) extended socket API.
+
+Specific control message types are OS specific.  However, as of 2021 all major OSs support
+either `IP_PKTINFO` or `IP_ORIGDSTADDR` and `IP_RECVIF` for IPv4,
+as well as `IPV6_PKTINFO/IPV6_RECVPKTINFO` for IPv6.
+
 ## Magic link-local address
 
 With Linux, the automatic link-local address (`fe80::...`) doesn't appear until the link becomes `RUNNING` for the first time.
