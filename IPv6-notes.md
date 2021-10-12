@@ -6,6 +6,12 @@ cf. `IPV6_ADDR_SCOPE_NODELOCAL` in kernel source.
 
 # Gotchas...
 
+## IPv4 multicast address can't be mapped to IPv6.
+
+Sending to `::ffff:224.0.1.1` with an IPv6 socket is not equivalent to sending to `224.0.1.1` with an IPv4 socket.
+
+So it isn't possible to use a single socket to send both IPv4 and IPv6 multicasts...
+
 ## `bind()` limitations
 
 On Linux it is possible to `bind()` to a multicast address to create a socket which receives only multicasts.
