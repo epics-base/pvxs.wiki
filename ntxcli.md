@@ -55,10 +55,14 @@ eg. "DISCONNECT" or "CONNECT" (with server info)
 
 # NTs
 
+## NTEnum
+
+<TIME> [NAME] <CHOICE> (<INDEX>) [ALARM]
+
 ## NTScalar
 
 ```
-<TIME> [NAME] <VALUE> [ALARM]
+<TIME> [NAME] <VALUE> [EGU] [ALARM]
 ```
 
 ## NTScalarArray
@@ -83,7 +87,7 @@ Ragged rows to be filled with '😊'.
 ## Others
 
 Values without specific handling will be rendered in Delta format.
-If present, '.timeStamp' or '.alarm' will be rendered specially on the first line.
+If present, 'timeStamp' or 'alarm' will be rendered specially on the first line.
 
 ```
 [TIME] [NAME] [ALARM]
@@ -94,6 +98,8 @@ If present, '.timeStamp' or '.alarm' will be rendered specially on the first lin
 
 Single values which contain non-printables or whitespace (String or NTEnum) will be quoted and escaped.
 Other non-numeric values may be quoted.
+
+If present, `display.form.choices` will be considered when formatting numeric values.
 
 # Time format
 
